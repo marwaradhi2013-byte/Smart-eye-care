@@ -1,10 +1,14 @@
 """SMART EYE CARE — Python web application for a school design project."""
+import base64
 import io
 import csv
 import math
 import struct
 import time
 import wave
+
+# Original illustrated student from the project poster, stored locally in the app.
+STUDENT_ART = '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'
 
 WORK_SECONDS = 20 * 60
 BREAK_SECONDS = 20
@@ -98,6 +102,20 @@ def main():
                 border-radius:16px;padding:14px;text-align:center;}
     .rule-card strong {display:block;font-size:1.8rem;}
     @media(max-width:520px){.block-container{padding-left:1rem;padding-right:1rem;padding-top:1rem;}}
+    .stApp {background: linear-gradient(165deg,#F7FCF8,#EAF5ED); color:#173D32; color-scheme: light;}
+    .stApp h1,.stApp h2,.stApp h3 {color:#174E3D;}
+    .hero {box-shadow:0 12px 28px rgba(16,76,58,.12);border:1px solid #3B8E6D;}
+    .hero h1 {color:white;}
+    .hero .tag {display:inline-block;border:1px solid #9FCFB5;border-radius:20px;padding:4px 12px;font-size:11px;letter-spacing:.09em;}
+    .stButton button {background:#FFFFFF;color:#16563E;border:1px solid #B1D5BF;font-weight:650;}
+    .stButton button:hover {border-color:#277A57;color:#16563E;background:#E1F3E7;}
+    .stButton button[kind="primary"],.stFormSubmitButton button[kind="primary"] {background:#185D43;color:white;border-color:#185D43;}
+    [data-testid="stVerticalBlockBorderWrapper"] {border-radius:20px;}
+    [data-testid="stImage"] img {border-radius:24px;}
+    .feature-icon {font-size:2rem;display:inline-block;background:#DDF2E3;border-radius:16px;padding:8px 14px;margin-bottom:4px;}
+    .welcome-label {font-size:.78rem;font-weight:700;letter-spacing:.13em;color:#347657;}
+    .welcome-copy {font-size:1rem;line-height:1.6;color:#365B4A;}
+    @media(max-width:520px){.hero{padding:20px 12px;}.rule-card{padding:8px 2px;}.rule-card strong{font-size:1.35rem;}}
     </style>''', unsafe_allow_html=True)
 
     if 'timer' not in st.session_state:
@@ -132,28 +150,48 @@ def main():
     <svg viewBox="0 0 100 64" fill="none" stroke="#E1F7E7" stroke-width="4" stroke-linecap="round">
     <path d="M5 34 Q50 -12 95 34 Q50 78 5 34Z"/><circle cx="50" cy="34" r="13"/>
     <path d="M50 2 V8 M25 7 L29 13 M75 7 L71 13"/></svg>
-    <h1>SMART EYE CARE</h1><p>Smart habits, healthier eyes!</p>
+    <div class="tag">YOUR DAILY EYE WELLNESS</div><h1>SMART EYE CARE</h1><p>Smart habits, healthier eyes!</p>
     </div>''', unsafe_allow_html=True)
     st.radio('Choose a service', ['Home', 'Timer', 'Test', 'Tips', 'Feedback'],
              horizontal=True, key='page', on_change=navigate)
     page = st.session_state.page
 
     if page == 'Home':
-        st.subheader('Welcome to Eye Care!')
-        st.write('Build healthier screen habits, one small break at a time.')
-        for name, icon, description in [
-            ('Timer', '⏱️', 'Take a short eye break every 20 minutes.'),
-            ('Test', '✅', 'Check your habits with three quick questions.'),
-            ('Tips', '💡', 'Discover three simple eye care habits.')]:
-            with st.container(border=True):
-                st.markdown(f'**{icon} {name}**')
-                st.write(description)
-                st.button(f'Open {name}', key=f'open_{name}', use_container_width=True,
-                          on_click=navigate, args=(name,))
-        st.markdown('#### Remember the 20-20-20 rule')
+        with st.container(border=True):
+            picture, intro = st.columns([1, 1.45], vertical_alignment='center')
+            with picture:
+                st.image(base64.b64decode(STUDENT_ART), width=180)
+            with intro:
+                st.markdown('<div class="welcome-label">WELCOME TO YOUR SMART ROUTINE</div>', unsafe_allow_html=True)
+                st.subheader('Hello, smart student!')
+                st.markdown('<div class="welcome-copy">Give your eyes a little love. Build healthy screen habits, one small break at a time.</div>', unsafe_allow_html=True)
+                st.button('Start my eye care routine', type='primary', use_container_width=True,
+                          on_click=navigate, args=('Timer',))
+
+        st.markdown('### Your wellness tools')
+        cards = st.columns(3)
+        for col, (name, icon, description, detail) in zip(cards, [
+            ('Timer', '⏱️', 'Eye rest timer', '20 min + 20 sec'),
+            ('Test', '✅', 'Check your habits', '3 quick questions'),
+            ('Tips', '💡', 'Healthy screen habits', '3 practical tips')]):
+            with col:
+                with st.container(border=True):
+                    st.markdown(f'<span class="feature-icon">{icon}</span>', unsafe_allow_html=True)
+                    st.markdown(f'**{description}**')
+                    st.caption(detail)
+                    st.button(f'Open {name}', key=f'open_{name}', use_container_width=True,
+                              on_click=navigate, args=(name,))
+        st.markdown('### The 20-20-20 rule')
         cols = st.columns(3)
         for col, (number, label) in zip(cols, [('20', 'minutes'), ('20', 'feet ≈ 6 m'), ('20', 'seconds')]):
             col.markdown(f'<div class="rule-card"><strong>{number}</strong>{label}</div>', unsafe_allow_html=True)
+        with st.container(border=True):
+            st.markdown('**🌱 My progress**')
+            st.metric('Eye breaks completed this session', st.session_state.completed)
+            st.markdown('**💬 Your voice matters!**')
+            st.caption('Help us improve the student project by sharing your feedback.')
+            st.button('Share my feedback', use_container_width=True,
+                      on_click=navigate, args=('Feedback',))
 
     elif page == 'Timer':
         st.subheader('Eye Rest Timer')
