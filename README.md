@@ -1,2 +1,26 @@
-# Smart-eye-care
-SMART EYE CARE is an interactive health app developed using Python and Streamlit. It helps students and teachers build healthy eye care habits through a 20-minute timer, an awareness quiz, and useful eye care tips.
+# SMART EYE CARE | راحة العين الذكية
+نسخة ويب بلغة Python ومكتبة Streamlit، مستندة إلى منطق مشروع راحة العين في المعيارين B وC.
+
+## تشغيل محلي على الحاسوب
+افتح Terminal أو CMD داخل مجلد المشروع، باستخدام Python 3.12:
+
+```sh
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
+
+## نشر للطالبات
+1. فك ضغط الملف.
+2. أنشئ مستودعًا في GitHub وارفع app.py وrequirements.txt ومجلد .streamlit.
+3. افتح https://share.streamlit.io/ واربط حساب GitHub.
+4. اختر Create app ثم المستودع والفرع main والملف app.py.
+5. اضغط Deploy. بعد نجاح النشر انسخ رابط التطبيق العام وجربه من هاتف آخر.
+6. شارك الرابط أو حوّله إلى QR Code.
+
+## ملاحظات
+- يبدأ المؤقت عند الضغط على Start؛ 1200 ثانية، ثم تنبيه وزر بدء استراحة 20 ثانية. يقاس الوقت باستخدام time.monotonic(). يتوقف المؤقت عند الانتقال لخدمة أخرى.
+- أبق صفحة المؤقت مفتوحة والجهاز مستيقظًا؛ لا توجد ضمانات لتنبيه صوتي في الخلفية أو عند قفل الجهاز.
+- الأسئلة الثلاث ودرجاتها ونصائحها كما في المشروع الأصلي؛ الاختبار توعوي وليس طبيًا.
+- قسم Feedback يجهز استبيانًا مجهول الهوية يمكن تنزيله بصيغة CSV ومشاركته اختياريًا، دون إرسال تلقائي أو حفظ دائم. لا تطلب بيانات شخصية.
+- احفظ ملف بايثون النصي الأصلي منفصلًا للتسليم للمعلمة. هذه نسخة ويب مطورة باستخدام Python فعليًا.
+- لم يتم النشر بعد. اختُبر منطق الدرجات والمؤقت دون انتظار 20 دقيقة، ولم تتوفر Streamlit محليًا لتجربة الواجهة كاملة.
