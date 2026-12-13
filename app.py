@@ -304,9 +304,9 @@ def main():
             st.download_button('Download feedback (CSV)', st.session_state.feedback, 'eye_care_feedback.csv', 'text/csv', use_container_width=True)
 
     st.divider()
-    st.markdown('''<div dir="rtl" style="text-align:center;background:#E4F5E9;color:#185D43;border:1px solid #BFDCC8;border-radius:18px;padding:16px;margin:12px 0;line-height:1.9;">
-    <strong>إعداد الطالبة: مروة المعلم – ٨ب</strong><br>
-    إشراف: أ. سهام الشهابي
+    st.markdown('''<div dir="ltr" style="text-align:center;background:#E4F5E9;color:#185D43;border:1px solid #BFDCC8;border-radius:18px;padding:16px;margin:12px 0;line-height:1.9;">
+    <strong>Developed by: Marwa Almoallem – 8B</strong><br>
+    Supervised by: Ms. Siham Al Shehabi
     </div>''', unsafe_allow_html=True)
     st.caption('MYP Year 3 · Digital Design · Student project')
     st.caption('Built with Python + Streamlit. Based on the original Eye Care algorithm.')
